@@ -7,7 +7,7 @@ import { theme } from "./styles/theme";
 
 import { Outlet } from "react-router-dom";
 
-// import DrawerAppBar from "./components/mui/DrawerAppBar";
+import DrawerAppBar from "./components/mui/DrawerAppBar";
 import BottomNav from "./components/mui/BottomNav";
 
 
@@ -42,7 +42,7 @@ function App() {
         <ThemeProvider theme={theme}>
           <CssBaseline />
           <RootContainer>
-          {/* <DrawerAppBar /> */}
+          <DrawerAppBar />
             <ContentBox>
               {/* 여기에 콘텐츠를 추가하세요 */}
               <Outlet />
