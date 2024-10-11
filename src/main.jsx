@@ -6,7 +6,7 @@ import "./index.css";
 import ErrorPage from "./pages/error-page.jsx";
 import Escrow from "./pages/escrow";
 // import Shop from "./pages/shop/index.jsx";
-// import Inventory from "./pages/inventory/index.jsx";
+import Inventory from "./pages/inventory/index.jsx";
 
 const router = createBrowserRouter([
   {
@@ -26,10 +26,10 @@ const router = createBrowserRouter([
       //   path: "shop",
       //   element: <Shop />,
       // },
-      // {
-      //   path: "inventory",
-      //   element: <Inventory />,
-      // },
+      {
+        path: "inventory",
+        element: <Inventory />,
+      },
     ],
   },
 ]);

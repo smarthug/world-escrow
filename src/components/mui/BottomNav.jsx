@@ -27,7 +27,7 @@ export default function LabelBottomNavigation() {
     case "/shop":
       initialValue = "0";
       break;
-    case "/world":
+    case "/escrow":
       initialValue = "1";
       break;
     case "/inventory":
@@ -47,7 +47,7 @@ export default function LabelBottomNavigation() {
         navigate("/shop");
         break;
       case "1":
-        navigate("/world");
+        navigate("/escrow");
         break;
       case "2":
         navigate("/inventory");
@@ -77,7 +77,7 @@ export default function LabelBottomNavigation() {
           value="0"
           icon={<StorefrontIcon />}
         />
-        <BottomNavigationAction label="World" value="1" icon={<PublicIcon />} />
+        <BottomNavigationAction label="Escrow" value="1" icon={<PublicIcon />} />
         <BottomNavigationAction
           label="Inventory"
           value="2"
