@@ -17,12 +17,13 @@ import {
 } from "@mui/material";
 import { AccountCircle } from "@mui/icons-material";
 import MenuIcon from "@mui/icons-material/Menu";
+import { useMegicStore } from "../../utils/useMegicStore";
 
 const drawerWidth = 240;
 // const navItems = ['Home', 'About', 'Contact'];
 
 export default function DrawerAppBar(props) {
-  // const megicPoints = useMegicStore((state) => state.megicPoints);
+  const megicPoints = useMegicStore((state) => state.megicPoints);
 
   // const megicPoints = useBalance();
   // console.log("megicPoints", megicPoints);
@@ -172,11 +173,9 @@ export default function DrawerAppBar(props) {
               {/* <Typography variant="h5" component="span" sx={{ flexGrow: 1 }}>
                 {megicPoints}
               </Typography> */}
-              {/* <UserMoneyDisplay amount={megicPoints} /> */}
+              <UserMoneyDisplay amount={megicPoints} />
 
-              <div>
-                1
-              </div>
+          
             </IconButton>
           </Box>
 
