@@ -95,7 +95,7 @@ function ItemMenu({ anchorEl, onClose: handleClose }) {
 export function InventoryBox() {
   // const tokens = useTokens();
   const tokens = [];
-  console.log(tokens);
+  // console.log(tokens);
   const [anchorEl, setAnchorEl] = useState(null);
 
   const [rawItems, setItems] = useState([]);
