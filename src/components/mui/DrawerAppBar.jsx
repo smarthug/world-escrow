@@ -135,7 +135,7 @@ export default function DrawerAppBar(props) {
       <CssBaseline />
       <AppBar
         component="nav"
-        // sx={{ background: (theme) => theme.palette.gradient.main }}
+      // sx={{ background: (theme) => theme.palette.gradient.main }}
       >
         <Toolbar>
           <IconButton
@@ -175,7 +175,7 @@ export default function DrawerAppBar(props) {
               </Typography> */}
               <UserMoneyDisplay amount={megicPoints} />
 
-          
+
             </IconButton>
           </Box>
 

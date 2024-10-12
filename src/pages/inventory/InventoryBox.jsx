@@ -16,34 +16,7 @@ import clsx from "clsx";
 // import { useTokens, Wallet } from "@nice-xrpl/react-xrpl";
 import { useMegicStore } from "../../utils/useMegicStore";
 
-export function ShowNFTs() {
-  // The useTokens hook gives you a list of all
-  // tokens associated with an address.
-  // This is a request hook, so it can be used with
-  // a wallet or a wallet address.
-  // const tokens = useTokens();
-  const tokens = []
 
-  return (
-    <Wallet seed="sEdSuggZESkLQaECpNwdHf4AybmHZzC">
-      <div className="WalletRow">
-        Tokens:{" "}
-        {tokens.length
-          ? tokens.map((token) => {
-              return (
-                <div key={token.id}>
-                  {/* {token.issuer}{' - '} */}
-                  {token.id}
-                  {": "}
-                  {token.uri}
-                </div>
-              );
-            })
-          : "No tokens held"}
-      </div>
-    </Wallet>
-  );
-}
 
 const StyledBox = styled(Paper)(({ theme }) => ({
   display: "flex",
@@ -92,8 +65,8 @@ function ItemMenu({ anchorEl, onClose: handleClose }) {
   function OnTheOneRingEquip() {
     // window.dispatchEvent(new Event("the_one_ring"));
 
-    console.log("Equip");
-    setRideCyberTruck(true)
+    console.log("Escrow");
+    // setRideCyberTruck(true)
 
     handleClose();
   }
@@ -108,11 +81,12 @@ function ItemMenu({ anchorEl, onClose: handleClose }) {
         "aria-labelledby": "basic-button",
       }}
     >
-      <MenuItem onClick={OnTheOneRingEquip}>Equip</MenuItem>
-      <MenuItem onClick={OnTheOneRingEquip}>Transfer</MenuItem>
-      <MenuItem onClick={OnTheOneRingEquip}>Rent</MenuItem>
-      <MenuItem onClick={OnTheOneRingEquip}>Stake</MenuItem>
+      {/* <MenuItem onClick={OnTheOneRingEquip}>Equip</MenuItem> */}
       <MenuItem onClick={OnTheOneRingEquip}>Escrow</MenuItem>
+      <MenuItem onClick={OnTheOneRingEquip}>Transfer</MenuItem>
+      <MenuItem onClick={OnTheOneRingEquip}>Rental</MenuItem>
+      <MenuItem onClick={OnTheOneRingEquip}>Lending</MenuItem>
+      <MenuItem onClick={OnTheOneRingEquip}>Auction</MenuItem>
       {/* <MenuItem onClick={handleClose}>My account</MenuItem>
       <MenuItem onClick={handleClose}>Logout</MenuItem> */}
     </Menu>
@@ -172,43 +146,43 @@ export function InventoryBox() {
   // checkRing();
   // }, [characterTBAArr]);
 
-  // useEffect(() => {
-  //   setItems([
-  //     {
-  //       name: "The One Ring",
-  //       description:
-  //         "Three Rings for the Elven-kings under the sky,Seven for the Dwarf-lords in their halls of stone,Nine for Mortal Men doomed to die,One for the Dark Lord on his dark throneIn the Land of Mordor where the Shadows lie.   One Ring to rule them all, One Ring to find them,   One Ring to bring them all, and in the darkness bind themIn the Land of Mordor where the Shadows lie.",
-  //       image:
-  //         "https://nftstorage.link/ipfs/bafybeid6bnsatz56fkgb4hldqtrhw3hqs7niyp5uvqcbwx6u5pre5uwzze",
-  //       glb: "https://nftstorage.link/ipfs/bafybeib4wicygqdinah6kwnur65q5muekzlj7i7rtif4hkfx7oce6bfu3u",
-  //     },
-  //   ]);
-  // }, []);
-
   useEffect(() => {
-    const fetchData = async (uri) => {
-      try {
-        const response = await fetch(
-          uri
-        );
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        const result = await response.json();
-        console.log(result);
-        setItems([...rawItems, result]);
-        // console.log(rawItems);
-        // console.log(items);
-        // setItems(result);
-      } catch (error) {
-        console.error("There was a problem with the fetch operation:", error);
-      }
-    };
-    // tokens.forEach((token) => {
-    //   fetchData(token.uri);
-    // } );
+    setItems([
+      {
+        name: "The One Ring",
+        description:
+          "Three Rings for the Elven-kings under the sky,Seven for the Dwarf-lords in their halls of stone,Nine for Mortal Men doomed to die,One for the Dark Lord on his dark throneIn the Land of Mordor where the Shadows lie.   One Ring to rule them all, One Ring to find them,   One Ring to bring them all, and in the darkness bind themIn the Land of Mordor where the Shadows lie.",
+        image:
+          "https://nftstorage.link/ipfs/bafybeid6bnsatz56fkgb4hldqtrhw3hqs7niyp5uvqcbwx6u5pre5uwzze",
+        glb: "https://nftstorage.link/ipfs/bafybeib4wicygqdinah6kwnur65q5muekzlj7i7rtif4hkfx7oce6bfu3u",
+      },
+    ]);
+  }, []);
 
-  }, []); // 빈 배열은 컴포넌트가 마운트될 때만 useEffect가 실행되도록 합니다.
+  // useEffect(() => {
+  //   const fetchData = async (uri) => {
+  //     try {
+  //       const response = await fetch(
+  //         uri
+  //       );
+  //       if (!response.ok) {
+  //         throw new Error("Network response was not ok");
+  //       }
+  //       const result = await response.json();
+  //       console.log(result);
+  //       setItems([...rawItems, result]);
+  //       // console.log(rawItems);
+  //       // console.log(items);
+  //       // setItems(result);
+  //     } catch (error) {
+  //       console.error("There was a problem with the fetch operation:", error);
+  //     }
+  //   };
+  //   // tokens.forEach((token) => {
+  //   //   fetchData(token.uri);
+  //   // } );
+
+  // }, []); // 빈 배열은 컴포넌트가 마운트될 때만 useEffect가 실행되도록 합니다.
 
   return (
     <StyledBox elevation={10} className={clsx(loading && "load")}>
