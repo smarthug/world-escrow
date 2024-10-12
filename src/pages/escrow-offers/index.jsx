@@ -1,4 +1,4 @@
-export default function Escrow() {
+export default function EscrowOffers() {
 
     return (
         <div>
