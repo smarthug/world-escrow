@@ -4,6 +4,14 @@ export default function EscrowById() {
     const data = useLoaderData()
     console.log(data)
 
+    // destructure the data object
+    // myaddress
+    // opponentaddress
+    // nftaddress
+    // nftid
+    // amount
+    // status
+
     return (
         <div>
             <div>{data}</div>
