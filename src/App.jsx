@@ -12,25 +12,28 @@ import BottomNav from "./components/mui/BottomNav";
 
 
 const RootContainer = styled(Box)({
-  height: "100dvh",
+  // height: "100dvh",
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  overflow: "hidden",
+  // overflow: "hidden",
   padding: 0,
 });
 
 const ContentBox = styled(Box)({
   width: "100%",
-  height: "100%",
+  // height: "100%",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
   flexDirection: "column",
-  overflow: "hidden",
+  // overflow: "hidden",
   marginTop: "56px",
+  // marginTop: "556px",
   marginBottom: "56px",
+
+  // paddingTop: "956px",
 });
 
 function App() {

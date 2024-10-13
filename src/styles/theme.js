@@ -1,16 +1,26 @@
 import { createTheme } from "@mui/material";
 
+// export const theme = createTheme({
+//     palette: {
+//         primary: {
+//             // main: "#46a100",
+//         },
+//         secondary: {
+//             // main: "#f8ff82",
+//         },
+//     },
+// });
+
 export const theme = createTheme({
     palette: {
         primary: {
-            main: "#46a100",
+            main: "#2d572c",  // 신뢰감과 자연스러움을 주는 깊은 초록색
         },
         secondary: {
-            main: "#f8ff82",
+            main: "#e5c07b",  // 고급스러움과 활력을 주는 황금색 톤
         },
     },
 });
-
 
 
 

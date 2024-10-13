@@ -54,10 +54,36 @@ export default function DrawerAppBar(props) {
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
       <Typography variant="h6" sx={{ my: 2 }}>
-        hello@ultraspace.xyz
+        hello@baldrsafe.com
       </Typography>
       <Divider />
       <List>
+        <ListItem onClick={handleListItemClick} key={"Recieved Offers"} disablePadding>
+          <ListItemButton sx={{ textAlign: "center" }}>
+            <ListItemText primary={"Recieved Offers"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem onClick={handleListItemClick} key={"Sent Offers"} disablePadding>
+          <ListItemButton sx={{ textAlign: "center" }}>
+            <ListItemText primary={"Sent Offers"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem onClick={handleListItemClick} key={"Rejected Offers"} disablePadding>
+          <ListItemButton sx={{ textAlign: "center" }}>
+            <ListItemText primary={"Rejected Offers"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem onClick={handleListItemClick} key={"Spam Offers"} disablePadding>
+          <ListItemButton sx={{ textAlign: "center" }}>
+            <ListItemText primary={"Spam Offers"} />
+          </ListItemButton>
+        </ListItem>
+        <Divider />
+        <ListItem onClick={handleListItemClick} key={"Github"} disablePadding>
+          <ListItemButton sx={{ textAlign: "center" }}>
+            <ListItemText primary={"Github"} />
+          </ListItemButton>
+        </ListItem>
         <ListItem onClick={handleListItemClick} key={"discord"} disablePadding>
           <ListItemButton sx={{ textAlign: "center" }}>
             <ListItemText primary={"Discord"} />
