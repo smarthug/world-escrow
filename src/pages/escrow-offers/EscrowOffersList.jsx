@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, Card, CardContent, Typography, Grid, Button, LinearProgress } from '@mui/material';
+import { Box, Card, CardContent, Typography,Grid, Button, LinearProgress } from '@mui/material';
+// import Grid from '@mui/material/Grid2';
 
 // Sample data for escrow requests
 const escrowRequests = [
