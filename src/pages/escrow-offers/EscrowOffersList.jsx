@@ -147,7 +147,7 @@ const EscrowRequests = () => {
                   <Button variant="contained" color="primary">
                     Proceed
                   </Button>
-                  <Button variant="outlined" color="secondary">
+                  <Button variant="outlined" color="error">
                     Reject
                   </Button>
                 </Box>
