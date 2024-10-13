@@ -24,7 +24,7 @@ const StyledBox = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(0.5),
   height: 332,
   width: 332,
-  position: "absolute",
+  // position: "absolute",
   // top: "calc(50vh - 166px)",
   // left: 100,
   "@supports (backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))":
