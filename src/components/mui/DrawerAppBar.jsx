@@ -14,10 +14,22 @@ import {
   ListItemText,
   Toolbar,
   Typography,
+  Select
 } from "@mui/material";
 import { AccountCircle } from "@mui/icons-material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useMegicStore } from "../../utils/useMegicStore";
+
+const games = [
+  { id: 1, name: 'Game 1', contractAddress: '0x1234567890abcdef1234567890abcdef12345678' },
+  { id: 2, name: 'Game 2', contractAddress: '0xabcd1234567890abcdef1234567890abcdef1234' },
+  { id: 3, name: 'Game 3', contractAddress: '0x7890abcd1234567890abcdef1234567890abcdef' }
+];
+
+// 주소를 축약하는 유틸리티 함수
+const shortenAddress = (address) => {
+  return `${address.slice(0, 6)}...${address.slice(-4)}`;
+};
 
 const drawerWidth = 240;
 // const navItems = ['Home', 'About', 'Contact'];
@@ -156,6 +168,16 @@ export default function DrawerAppBar(props) {
     );
   };
 
+  const [selectedGame, setSelectedGame] = React.useState(games[0].id);
+
+  const handleGameChange = (event) => {
+    setSelectedGame(event.target.value);
+    // 추가적인 로직: 예를 들어, 인벤토리 데이터를 게임에 맞게 업데이트하는 함수 호출
+  };
+
+   // 현재 선택된 게임의 컨트랙트 주소
+   const currentGame = games.find(game => game.id === selectedGame);
+
   return (
     <>
       <CssBaseline />
@@ -185,45 +207,21 @@ export default function DrawerAppBar(props) {
 
           {/* <Box sx={{ flexGrow: 1 }} /> */}
           <Box sx={{ flexGrow: 1 }}>
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-              //   onClick={handleDrawerToggle}
-              sx={{ mr: 2 }}
+            <Select
+              value={selectedGame}
+              onChange={handleGameChange}
+              variant="outlined"
+              sx={{ color: 'white', borderColor: 'white', '.MuiOutlinedInput-notchedOutline': { border: 0 }, marginRight: 1 }}
             >
-              {/* <AttachMoneyIcon /> */}
-              {/* <Typography variant="h5" component="span" sx={{ flexGrow: 1 }}>
-                {`${megicPoints}`}
-              </Typography> */}
-              {/* <Typography variant="h5" component="span" sx={{ flexGrow: 1 }}>
-                {megicPoints}
-              </Typography> */}
-              <UserMoneyDisplay amount={megicPoints} />
-
-
-            </IconButton>
+              {games.map((game) => (
+                <MenuItem key={game.id} value={game.id}>
+                  {game.name} ({shortenAddress(game.contractAddress)})
+                </MenuItem>
+              ))}
+            </Select>
           </Box>
 
           <Box sx={{ display: { xs: "flex", md: "flex" } }}>
-            {/* <IconButton
-              size="large"
-              aria-label="show 4 new mails"
-              color="inherit"
-            >
-              <Badge badgeContent={4} color="error">
-                <MailIcon />
-              </Badge>
-            </IconButton>
-            <IconButton
-              size="large"
-              aria-label="show 17 new notifications"
-              color="inherit"
-            >
-              <Badge badgeContent={17} color="error">
-                <NotificationsIcon />
-              </Badge>
-            </IconButton> */}
             <IconButton
               size="large"
               edge="end"
@@ -262,7 +260,3 @@ export default function DrawerAppBar(props) {
     </>
   );
 }
-
-
-
-
