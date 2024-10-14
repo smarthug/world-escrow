@@ -10,6 +10,7 @@ import History from "./pages/history";
 import Inventory from "./pages/inventory/index.jsx";
 import EscrowById from "./pages/escrow-id/index.jsx";
 import EscrowError from "./pages/escrow-id/escrowError.jsx";
+import EscrowCreate from "./pages/escrow-create/index.jsx";
 
 const router = createBrowserRouter([
   {
@@ -38,6 +39,10 @@ const router = createBrowserRouter([
       {
         path: "inventory",
         element: <Inventory />,
+      },
+      {
+        path: "escrow/create",
+        element: <EscrowCreate />,
       },
       {
         path: "escrow/:escrowCount/:sellerAddress/:buyerAddress/:escrowUUID",
