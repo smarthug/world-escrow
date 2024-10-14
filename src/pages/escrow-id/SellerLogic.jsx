@@ -108,21 +108,6 @@ const SellerEscrowTradePage = () => {
                     </Button>
 
                 </Box>
-                {/* <Box sx={{ flex: 1, padding: 2, textAlign: 'center' }}>
-                    <Button variant="contained" color="primary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
-                        Get Trade Details
-                    </Button>
-                    {tradeDetails && (
-                        <div>
-                            <Typography><strong>Price:</strong> {publicClient.utils.formatUnits(tradeDetails.price, 'ether')} ETH</Typography>
-                            <Typography><strong>Token ID:</strong> {tradeDetails.nftTokenId}</Typography>
-                            <Typography><strong>Token Amount:</strong> {tradeDetails.nftAmount}</Typography>
-                            <Typography><strong>Current State:</strong> {tradeDetails.currentState}</Typography>
-                            <Typography><strong>Buyer Deposited:</strong> {tradeDetails.buyerConfirmed ? 'Yes' : 'No'}</Typography>
-                            <Typography><strong>Buyer Confirmed:</strong> {tradeDetails.buyerConfirmed ? 'Yes' : 'No'}</Typography>
-                        </div>
-                    )}
-                </Box> */}
                 <Box sx={{ flex: 1, padding: 2 }}>
                     <Typography variant="h6" align="center">Buyer</Typography>
                     <Box
@@ -143,12 +128,16 @@ const SellerEscrowTradePage = () => {
                             <Typography variant="body1">No Item</Typography>
                         )}
                     </Box>
-                    <Button variant="contained" color="warning" onClick={handleDepositNFT} sx={{ marginBottom: 1, width: '100%' }}>
-                        Deposit Payment
+                    <Button variant="contained" color="primary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
+                        Get Trade Details
                     </Button>
-                    <Button variant="contained" color="secondary" onClick={handleConfirmBySeller} sx={{ width: '100%' }}>
-                        Confirm by Buyer
-                    </Button>
+                    {tradeDetails && (
+                        <div>
+                            <Typography><strong>Price:</strong> {publicClient.utils.formatUnits(tradeDetails.price, 'ether')} ETH</Typography>
+                            <Typography><strong>Buyer Deposited:</strong> {tradeDetails.buyerConfirmed ? 'Yes' : 'No'}</Typography>
+                            <Typography><strong>Buyer Confirmed:</strong> {tradeDetails.buyerConfirmed ? 'Yes' : 'No'}</Typography>
+                        </div>
+                    )}
                 </Box>
             </Card>
         </Container>
