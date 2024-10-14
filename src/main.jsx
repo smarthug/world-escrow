@@ -9,6 +9,7 @@ import History from "./pages/history";
 // import Shop from "./pages/shop/index.jsx";
 import Inventory from "./pages/inventory/index.jsx";
 import EscrowById from "./pages/escrow-id/index.jsx";
+import EscrowError from "./pages/escrow-id/escrowError.jsx";
 
 const router = createBrowserRouter([
   {
@@ -39,12 +40,20 @@ const router = createBrowserRouter([
         element: <Inventory />,
       },
       {
-        path: "escrow/:id",
+        path: "escrow/:escrowCount/:sellerAddress/:buyerAddress/:escrowUUID",
         element: <EscrowById />,
+        errorElement: <EscrowError />,
 
         loader: ({ params }) => {
-          console.log(params.id); // "hotspur"
-          return params.id;
+          // console.log(params.id); // "hotspur"
+          // return params.id;
+          const { escrowCount, sellerAddress, buyerAddress, escrowUUID } = params;
+          return {
+            escrowCount,
+            sellerAddress,
+            buyerAddress,
+            escrowUUID
+          };
         }
       }
 
@@ -57,3 +66,24 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <RouterProvider router={router} />
   </React.StrictMode>
 );
+
+
+
+
+
+// function parseUrlToObject(url) {
+//   // '-'를 기준으로 분해
+//   const parts = url.split('-');
+
+//   // parts 배열의 각 항목을 객체에 할당
+//   if (parts.length === 4) {
+//     return {
+//       transactionNumber: parts[0],
+//       sellerAddress: parts[1],
+//       buyerAddress: parts[2],
+//       transactionUUID: parts[3],
+//     };
+//   } else {
+//     throw new Error("URL 형식이 올바르지 않습니다.");
+//   }
+// }
