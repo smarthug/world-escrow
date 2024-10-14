@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Card, CardContent, Typography, Grid, Button, LinearProgress } from '@mui/material';
+import { Link } from "react-router-dom";
 
 // Sample data for escrow requests
 const escrowRequests = [
@@ -165,9 +166,12 @@ const EscrowRequests = () => {
                 <Typography variant="body1">Price: {request.price}</Typography>
                 <Typography variant="body1">Quantity: {request.quantity}</Typography>
                 <Box mt={2} display="flex" justifyContent="space-between">
-                  <Button variant="contained" color="primary">
-                    Proceed
-                  </Button>
+                  <Link to={`/escrow/99/0xfa6Cc5134a2e81a2F19113992Ef61F9BE81cafdE/0xaffABfbDa8fb29E34ffd60545eDFBA3207731008/bbb08400-e29b-41d4-a716-446655440666-3`} style={{ textDecoration: 'none' }}>
+
+                    <Button variant="contained" color="primary">
+                      Proceed
+                    </Button>
+                  </Link>
                   <Button variant="outlined" color="secondary">
                     Reject
                   </Button>
