@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Card, TextField, Typography, Container, Box } from '@mui/material';
+import { Button, Card, TextField, Typography, Container, Box, Grid, Paper } from '@mui/material';
 import { createPublicClient, createWalletClient, custom } from 'viem';
 import { mainnet } from 'viem/chains';
 
@@ -59,15 +59,30 @@ const EscrowCreatePage = () => {
     };
 
     return (
-        <Container maxWidth="sm" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', }}>
-            <Card sx={{ width: '100%', padding: 2 }}>
+        <Container maxWidth="md" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <Paper elevation={6} sx={{ padding: 4, width: '100%' }}>
                 <Typography variant="h5" align="center" gutterBottom>Create Escrow Trade</Typography>
-                <Box sx={{ marginBottom: 2 }}>
-                    <Typography><strong>Seller Address:</strong> {sellerAddress}</Typography>
-                    <Typography><strong>NFT Contract Address:</strong> {nftContractAddress}</Typography>
-                    <Typography><strong>NFT Token ID:</strong> {nftTokenId}</Typography>
-                </Box>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <Grid container spacing={3} sx={{ marginBottom: 2 }}>
+                    <Grid item xs={12} md={4}>
+                        <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
+                            <Typography variant="subtitle1"><strong>Seller Address:</strong></Typography>
+                            <Typography variant="body2">{sellerAddress}</Typography>
+                        </Box>
+                    </Grid>
+                    <Grid item xs={12} md={4}>
+                        <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
+                            <Typography variant="subtitle1"><strong>NFT Contract Address:</strong></Typography>
+                            <Typography variant="body2">{nftContractAddress}</Typography>
+                        </Box>
+                    </Grid>
+                    <Grid item xs={12} md={4}>
+                        <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
+                            <Typography variant="subtitle1"><strong>NFT Token ID:</strong></Typography>
+                            <Typography variant="body2">{nftTokenId}</Typography>
+                        </Box>
+                    </Grid>
+                </Grid>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                     <TextField
                         fullWidth
                         label="Buyer Address"
@@ -89,11 +104,11 @@ const EscrowCreatePage = () => {
                         value={nftAmount}
                         onChange={(e) => setNftAmount(e.target.value)}
                     />
-                    <Button variant="contained" color="primary" onClick={handleCreateTrade}>
+                    <Button variant="contained" color="primary" onClick={handleCreateTrade} sx={{ padding: 1.5, fontSize: '1rem' }}>
                         Create Trade
                     </Button>
                 </Box>
-            </Card>
+            </Paper>
         </Container>
     );
 };
