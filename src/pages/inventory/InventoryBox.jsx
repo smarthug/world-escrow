@@ -15,6 +15,7 @@ import clsx from "clsx";
 
 // import { useTokens, Wallet } from "@nice-xrpl/react-xrpl";
 import { useMegicStore } from "../../utils/useMegicStore";
+import { Link } from "react-router-dom";
 
 
 
@@ -28,25 +29,25 @@ const StyledBox = styled(Paper)(({ theme }) => ({
   // top: "calc(50vh - 166px)",
   // left: 100,
   "@supports (backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))":
-    {
-      WebkitBackdropFilter: "blur(15px)",
-      backdropFilter: "blur(15px)",
-      backgroundColor: `${grey[900]}4D`,
-      // border: `1px solid ${grey[900]}`,
-    },
+  {
+    WebkitBackdropFilter: "blur(15px)",
+    backdropFilter: "blur(15px)",
+    backgroundColor: `${grey[900]}4D`,
+    // border: `1px solid ${grey[900]}`,
+  },
   [`& > div.${paperClasses.root}`]: {
     width: 100,
     height: 100,
     // backgroundColor: grey[900],
     margin: theme.spacing(0.5),
     "@supports (backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))":
-      {
-        WebkitBackdropFilter: "blur(15px)",
-        backdropFilter: "blur(15px)",
-        // backgroundColor: `${grey[900]}99`,
-        backgroundColor: "transparent",
-        border: `1px solid ${grey[900]}`,
-      },
+    {
+      WebkitBackdropFilter: "blur(15px)",
+      backdropFilter: "blur(15px)",
+      // backgroundColor: `${grey[900]}99`,
+      backgroundColor: "transparent",
+      border: `1px solid ${grey[900]}`,
+    },
     overflow: "hidden",
     [`& > div`]: {
       width: "100%",
@@ -82,7 +83,9 @@ function ItemMenu({ anchorEl, onClose: handleClose }) {
       }}
     >
       {/* <MenuItem onClick={OnTheOneRingEquip}>Equip</MenuItem> */}
-      <MenuItem onClick={OnTheOneRingEquip}>Escrow</MenuItem>
+      <Link to="/escrow/create" style={{ textDecoration: 'none' }}>
+        <MenuItem onClick={OnTheOneRingEquip}>Escrow</MenuItem>
+      </Link>
       <MenuItem onClick={OnTheOneRingEquip}>Transfer</MenuItem>
       <MenuItem onClick={OnTheOneRingEquip}>Rental</MenuItem>
       <MenuItem onClick={OnTheOneRingEquip}>Lending</MenuItem>
