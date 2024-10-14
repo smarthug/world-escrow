@@ -1,25 +1,151 @@
-import { useLoaderData } from "react-router-dom"
+import React, { useState, useEffect } from 'react';
+import { Button, Card, Typography, Container, Box } from '@mui/material';
+import { createPublicClient, createWalletClient, custom } from 'viem';
+import { mainnet } from 'viem/chains';
 
-export default function EscrowById() {
-    const data = useLoaderData()
-    console.log(data)
+const BuyerEscrowTradePage = () => {
+    const [tradeId, setTradeId] = useState('');
+    const [tradeDetails, setTradeDetails] = useState(null);
+    const [publicClient, setPublicClient] = useState(null);
+    const [walletClient, setWalletClient] = useState(null);
+    const [contract, setContract] = useState(null);
 
-    // destructure the data object
-    // myaddress
-    // opponentaddress
-    // nftaddress
-    // nftid
-    // amount
-    // status
+    useEffect(() => {
+        if (typeof window.ethereum !== 'undefined') {
+            const publicClientInstance = createPublicClient({
+                chain: mainnet,
+                transport: custom(window.ethereum),
+            });
+            setPublicClient(publicClientInstance);
+
+            const walletClientInstance = createWalletClient({
+                chain: mainnet,
+                transport: custom(window.ethereum),
+            });
+            setWalletClient(walletClientInstance);
+
+            const contractAddress = "YOUR_CONTRACT_ADDRESS_HERE";
+            const abi = [
+                // Paste the ABI JSON here from the compiled contract
+            ];
+
+            const contractInstance = {
+                address: contractAddress,
+                abi: abi,
+            };
+            setContract(contractInstance);
+        } else {
+            console.log('Please install MetaMask!');
+        }
+    }, []);
+
+    const handleGetTradeDetails = async () => {
+        try {
+            const trade = await publicClient.readContract({
+                ...contract,
+                functionName: 'trades',
+                args: [tradeId],
+            });
+            setTradeDetails(trade);
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const handleDepositPayment = async () => {
+        try {
+            const accounts = await walletClient.getAddresses();
+            const price = tradeDetails.price;
+            await walletClient.writeContract({
+                ...contract,
+                functionName: 'depositPayment',
+                args: [tradeId],
+                account: accounts[0],
+                value: price,
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const handleConfirmByBuyer = async () => {
+        try {
+            const accounts = await walletClient.getAddresses();
+            await walletClient.writeContract({
+                ...contract,
+                functionName: 'confirmByBuyer',
+                args: [tradeId],
+                account: accounts[0],
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
     return (
-        <div>
-            <div>{data}</div>
-            <h1>Escrow with opponent</h1>
-            <ul>
-                <li>received escrow offers</li>
-                
-            </ul>
-        </div>
-    )
-}
+        <Container maxWidth="sm" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+            <Card sx={{ width: '100%', padding: 2, display: 'flex', flexDirection: { xs: 'column', md: 'row' } }}>
+                <Box sx={{ flex: 1, padding: 2 }}>
+                    <Typography variant="h6" align="center">Buyer - YOU</Typography>
+                    <Box
+                        sx={{
+                            border: '2px solid #ccc',
+                            borderRadius: '10px',
+                            height: '200px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: 2,
+                            width: '100%'
+                        }}
+                    >
+                        {tradeDetails && tradeDetails.price ? (
+                            <Typography variant="body1">Price: {publicClient.utils.formatUnits(tradeDetails.price, 'ether')} ETH</Typography>
+                        ) : (
+                            <Typography variant="body1">No Payment Made</Typography>
+                        )}
+                    </Box>
+
+                    <Button variant="contained" color="success" onClick={handleDepositPayment} sx={{ marginBottom: 1, width: '100%' }}>
+                        Deposit Payment
+                    </Button>
+                    <Button variant="contained" color="secondary" onClick={handleConfirmByBuyer} sx={{ width: '100%' }}>
+                        Confirm by Buyer
+                    </Button>
+                </Box>
+                <Box sx={{ flex: 1, padding: 2 }}>
+                    <Typography variant="h6" align="center">Seller</Typography>
+                    <Box
+                        sx={{
+                            border: '2px solid #ccc',
+                            borderRadius: '10px',
+                            height: '200px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: 2,
+                            width: '100%'
+                        }}
+                    >
+                        {tradeDetails && tradeDetails.nftTokenId ? (
+                            <Typography variant="body1">Item: {tradeDetails.nftTokenId}</Typography>
+                        ) : (
+                            <Typography variant="body1">No Item</Typography>
+                        )}
+                    </Box>
+                    <Button variant="contained" color="primary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
+                        Get Trade Details
+                    </Button>
+                    {tradeDetails && (
+                        <div>
+                            <Typography><strong>Seller Deposited NFT:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
+                            <Typography><strong>Seller Confirmed:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
+                        </div>
+                    )}
+                </Box>
+            </Card>
+        </Container>
+    );
+};
+
+export default BuyerEscrowTradePage;

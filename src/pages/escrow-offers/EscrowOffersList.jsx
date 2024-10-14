@@ -1,13 +1,15 @@
 import React from 'react';
-import { Box, Card, CardContent, Typography,Grid, Button, LinearProgress } from '@mui/material';
-// import Grid from '@mui/material/Grid2';
+import { Box, Card, CardContent, Typography, Grid, Button, LinearProgress } from '@mui/material';
+import { Link } from "react-router-dom";
 
 // Sample data for escrow requests
 const escrowRequests = [
   {
     id: 1,
+    uuid: '550e8400-e29b-41d4-a716-446655440000',
     sender: 'User123',
-    amount: '$100',
+    price: '$100',
+    quantity: 1,
     date: '2024-10-14',
     item: 'Sword of Power',
     contractAddress: '0x123...abc',
@@ -17,8 +19,10 @@ const escrowRequests = [
   },
   {
     id: 2,
+    uuid: '660e8400-e29b-41d4-a716-446655440111',
     sender: 'User456',
-    amount: '$200',
+    price: '$200',
+    quantity: 2,
     date: '2024-10-13',
     item: 'Shield of Valor',
     contractAddress: '0x456...def',
@@ -28,8 +32,10 @@ const escrowRequests = [
   },
   {
     id: 3,
+    uuid: '770e8400-e29b-41d4-a716-446655440222',
     sender: 'User789',
-    amount: '$150',
+    price: '$150',
+    quantity: 3,
     date: '2024-10-15',
     item: 'Ring of Wisdom',
     contractAddress: '0x789...ghi',
@@ -39,8 +45,10 @@ const escrowRequests = [
   },
   {
     id: 4,
+    uuid: '880e8400-e29b-41d4-a716-446655440333',
     sender: 'User321',
-    amount: '$50',
+    price: '$50',
+    quantity: 1,
     date: '2024-10-12',
     item: 'Amulet of Strength',
     contractAddress: '0x321...jkl',
@@ -50,8 +58,10 @@ const escrowRequests = [
   },
   {
     id: 5,
+    uuid: '990e8400-e29b-41d4-a716-446655440444',
     sender: 'User654',
-    amount: '$300',
+    price: '$300',
+    quantity: 4,
     date: '2024-10-11',
     item: 'Helmet of Courage',
     contractAddress: '0x654...mno',
@@ -61,8 +71,10 @@ const escrowRequests = [
   },
   {
     id: 6,
+    uuid: 'aaa08400-e29b-41d4-a716-446655440555',
     sender: 'User987',
-    amount: '$250',
+    price: '$250',
+    quantity: 2,
     date: '2024-10-10',
     item: 'Boots of Swiftness',
     contractAddress: '0x987...pqr',
@@ -72,8 +84,10 @@ const escrowRequests = [
   },
   {
     id: 7,
+    uuid: 'bbb08400-e29b-41d4-a716-446655440666',
     sender: 'User159',
-    amount: '$400',
+    price: '$400',
+    quantity: 5,
     date: '2024-10-09',
     item: 'Staff of Wisdom',
     contractAddress: '0x159...stu',
@@ -83,8 +97,10 @@ const escrowRequests = [
   },
   {
     id: 8,
+    uuid: 'ccc08400-e29b-41d4-a716-446655440777',
     sender: 'User753',
-    amount: '$120',
+    price: '$120',
+    quantity: 3,
     date: '2024-10-08',
     item: 'Cape of Invisibility',
     contractAddress: '0x753...vwx',
@@ -94,8 +110,10 @@ const escrowRequests = [
   },
   {
     id: 9,
+    uuid: 'ddd08400-e29b-41d4-a716-446655440888',
     sender: 'User852',
-    amount: '$90',
+    price: '$90',
+    quantity: 1,
     date: '2024-10-07',
     item: 'Gauntlets of Power',
     contractAddress: '0x852...yz',
@@ -105,8 +123,10 @@ const escrowRequests = [
   },
   {
     id: 10,
+    uuid: 'eee08400-e29b-41d4-a716-446655440999',
     sender: 'User951',
-    amount: '$500',
+    price: '$500',
+    quantity: 6,
     date: '2024-10-06',
     item: 'Belt of Vitality',
     contractAddress: '0x951...abc',
@@ -124,7 +144,7 @@ const EscrowRequests = () => {
       </Typography>
       <Grid container spacing={2}>
         {escrowRequests.map((request) => (
-          <Grid item xs={12} key={request.id}>
+          <Grid item xs={12} key={request.uuid}>
             <Card>
               <CardContent>
                 <Typography variant="body2" color="textSecondary">
@@ -143,12 +163,16 @@ const EscrowRequests = () => {
                 <Typography variant="body2" color="textSecondary">
                   Contract Address: {request.contractAddress}
                 </Typography>
-                <Typography variant="body1">Amount: {request.amount}</Typography>
+                <Typography variant="body1">Price: {request.price}</Typography>
+                <Typography variant="body1">Quantity: {request.quantity}</Typography>
                 <Box mt={2} display="flex" justifyContent="space-between">
-                  <Button variant="contained" color="primary">
-                    Proceed
-                  </Button>
-                  <Button variant="outlined" color="error">
+                  <Link to={`/escrow/99/0xfa6Cc5134a2e81a2F19113992Ef61F9BE81cafdE/0xaffABfbDa8fb29E34ffd60545eDFBA3207731008/bbb08400-e29b-41d4-a716-446655440666-3`} style={{ textDecoration: 'none' }}>
+
+                    <Button variant="contained" color="primary">
+                      Proceed
+                    </Button>
+                  </Link>
+                  <Button variant="outlined" color="secondary">
                     Reject
                   </Button>
                 </Box>
