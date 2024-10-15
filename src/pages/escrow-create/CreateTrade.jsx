@@ -60,53 +60,55 @@ const EscrowCreatePage = () => {
 
     return (
         <Container maxWidth="md" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <Paper elevation={6} sx={{ padding: 4, width: '100%' }}>
-                <Typography variant="h5" align="center" gutterBottom>Create Escrow Trade</Typography>
-                <Grid container spacing={3} sx={{ marginBottom: 2 }}>
-                    <Grid item xs={12} md={4}>
-                        <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
-                            <Typography variant="subtitle1"><strong>Seller Address:</strong></Typography>
-                            <Typography variant="body2">{sellerAddress}</Typography>
-                        </Box>
+            <Paper elevation={6} sx={{ padding: 0, width: '100%' }}>
+                <Box sx={{ padding: 2, backgroundColor: '#f9f9f9' }}>
+                    <Typography variant="h5" align="center" gutterBottom>Create Escrow Trade</Typography>
+                    <Grid container spacing={3} sx={{ marginBottom: 2 }}>
+                        <Grid item xs={12} md={4}>
+                            <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
+                                <Typography variant="subtitle1"><strong>Seller Address:</strong></Typography>
+                                <Typography variant="body2">{sellerAddress}</Typography>
+                            </Box>
+                        </Grid>
+                        <Grid item xs={12} md={4}>
+                            <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
+                                <Typography variant="subtitle1"><strong>NFT Contract Address:</strong></Typography>
+                                <Typography variant="body2">{nftContractAddress}</Typography>
+                            </Box>
+                        </Grid>
+                        <Grid item xs={12} md={4}>
+                            <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
+                                <Typography variant="subtitle1"><strong>NFT Token ID:</strong></Typography>
+                                <Typography variant="body2">{nftTokenId}</Typography>
+                            </Box>
+                        </Grid>
                     </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
-                            <Typography variant="subtitle1"><strong>NFT Contract Address:</strong></Typography>
-                            <Typography variant="body2">{nftContractAddress}</Typography>
-                        </Box>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box sx={{ padding: 2, border: '1px solid #ccc', borderRadius: '10px', backgroundColor: '#f9f9f9' }}>
-                            <Typography variant="subtitle1"><strong>NFT Token ID:</strong></Typography>
-                            <Typography variant="body2">{nftTokenId}</Typography>
-                        </Box>
-                    </Grid>
-                </Grid>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                    <TextField
-                        fullWidth
-                        label="Buyer Address"
-                        variant="outlined"
-                        value={buyerAddress}
-                        onChange={(e) => setBuyerAddress(e.target.value)}
-                    />
-                    <TextField
-                        fullWidth
-                        label="Price (in Wei)"
-                        variant="outlined"
-                        value={price}
-                        onChange={(e) => setPrice(e.target.value)}
-                    />
-                    <TextField
-                        fullWidth
-                        label="NFT Amount"
-                        variant="outlined"
-                        value={nftAmount}
-                        onChange={(e) => setNftAmount(e.target.value)}
-                    />
-                    <Button variant="contained" color="primary" onClick={handleCreateTrade} sx={{ padding: 1.5, fontSize: '1rem' }}>
-                        Create Trade
-                    </Button>
+                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        <TextField
+                            fullWidth
+                            label="Buyer Address"
+                            variant="outlined"
+                            value={buyerAddress}
+                            onChange={(e) => setBuyerAddress(e.target.value)}
+                        />
+                        <TextField
+                            fullWidth
+                            label="Price (in Wei)"
+                            variant="outlined"
+                            value={price}
+                            onChange={(e) => setPrice(e.target.value)}
+                        />
+                        <TextField
+                            fullWidth
+                            label="NFT Amount"
+                            variant="outlined"
+                            value={nftAmount}
+                            onChange={(e) => setNftAmount(e.target.value)}
+                        />
+                        <Button variant="contained" color="primary" onClick={handleCreateTrade} sx={{ padding: 1.5, fontSize: '1rem' }}>
+                            Create Trade
+                        </Button>
+                    </Box>
                 </Box>
             </Paper>
         </Container>
