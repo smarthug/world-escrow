@@ -68,11 +68,11 @@ export default function LabelBottomNavigation() {
         showLabels={false}
         value={`${value}`}
         onChange={handleChange}
-      // sx={{
-      //   '& .Mui-selected': {
-      //     color:(theme) => theme.palette.gradient.main
-      //   },
-      // }}
+        sx={{
+          '& .Mui-selected': {
+            color: "lime"
+          },
+        }}
       >
         <BottomNavigationAction
           label="History"

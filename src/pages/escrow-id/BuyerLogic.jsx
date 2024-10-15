@@ -85,6 +85,38 @@ const BuyerEscrowTradePage = () => {
     return (
         <Container maxWidth="sm" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
             <Card sx={{ width: '100%', padding: 2, display: 'flex', flexDirection: { xs: 'column', md: 'row' } }}>
+
+                <Box sx={{ flex: 1, padding: 2 }}>
+                    <Typography variant="h6" align="center">Seller</Typography>
+                    <Box
+                        sx={{
+                            border: '2px solid #ccc',
+                            borderRadius: '10px',
+                            height: '200px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: 2,
+                            width: '100%'
+                        }}
+                    >
+                        {tradeDetails && tradeDetails.nftTokenId ? (
+                            <Typography variant="body1">Item: {tradeDetails.nftTokenId}</Typography>
+                        ) : (
+                            <Typography variant="body1">No Item</Typography>
+                        )}
+                    </Box>
+                    <Button variant="contained" color="secondary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
+                        Get Trade Details
+                    </Button>
+                    {tradeDetails && (
+                        <div>
+                            <Typography><strong>Seller Deposited NFT:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
+                            <Typography><strong>Seller Confirmed:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
+                        </div>
+                    )}
+                </Box>
+
                 <Box sx={{ flex: 1, padding: 2 }}>
                     <Typography variant="h6" align="center">Buyer - YOU</Typography>
                     <Box
@@ -106,42 +138,12 @@ const BuyerEscrowTradePage = () => {
                         )}
                     </Box>
 
-                    <Button variant="contained" color="secondary" onClick={handleDepositPayment} sx={{ marginBottom: 1, width: '100%' }}>
+                    <Button variant="contained" color="success" onClick={handleDepositPayment} sx={{ marginBottom: 1, width: '100%' }}>
                         Deposit Payment
                     </Button>
                     <Button variant="contained" color="primary" onClick={handleConfirmByBuyer} sx={{ width: '100%' }}>
                         Confirm by Buyer
                     </Button>
-                </Box>
-                <Box sx={{ flex: 1, padding: 2 }}>
-                    <Typography variant="h6" align="center">Seller</Typography>
-                    <Box
-                        sx={{
-                            border: '2px solid #ccc',
-                            borderRadius: '10px',
-                            height: '200px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            marginBottom: 2,
-                            width: '100%'
-                        }}
-                    >
-                        {tradeDetails && tradeDetails.nftTokenId ? (
-                            <Typography variant="body1">Item: {tradeDetails.nftTokenId}</Typography>
-                        ) : (
-                            <Typography variant="body1">No Item</Typography>
-                        )}
-                    </Box>
-                    <Button variant="contained" color="primary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
-                        Get Trade Details
-                    </Button>
-                    {tradeDetails && (
-                        <div>
-                            <Typography><strong>Seller Deposited NFT:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
-                            <Typography><strong>Seller Confirmed:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
-                        </div>
-                    )}
                 </Box>
             </Card>
         </Container>

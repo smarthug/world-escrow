@@ -68,19 +68,19 @@ export const theme = createTheme({
                         background: "linear-gradient(45deg, rgba(229, 192, 123, 1) 0%, rgba(244, 214, 182, 0.8) 100%)",
                         color: "white",
                     },
-                    '&.MuiButton-info': {
+                    '&.MuiButton-containedInfo': {
                         background: "linear-gradient(45deg, rgba(33, 150, 243, 1) 0%, rgba(144, 202, 249, 0.8) 100%)",
                         color: "white",
                     },
-                    '&.MuiButton-error': {
+                    '&.MuiButton-containedError': {
                         background: "linear-gradient(45deg, rgba(244, 67, 54, 1) 0%, rgba(255, 138, 128, 0.8) 100%)",
                         color: "white",
                     },
-                    '&.MuiButton-warning': {
+                    '&.MuiButton-containedWarning': {
                         background: "linear-gradient(45deg, rgba(255, 152, 0, 1) 0%, rgba(255, 183, 77, 0.8) 100%)",
                         color: "white",
                     },
-                    '&.MuiButton-success': {
+                    '&.MuiButton-containedSuccess': {
                         background: "linear-gradient(45deg, rgba(76, 175, 80, 1) 0%, rgba(165, 214, 167, 0.8) 100%)",
                         color: "white",
                     },
@@ -91,6 +91,16 @@ export const theme = createTheme({
             styleOverrides: {
                 root: {
                     background: "linear-gradient(90deg, rgba(69, 244, 191, 1) 0%, rgba(70, 234, 150, 1) 50%, rgba(69, 244, 191, 0.8) 100%)",
+                },
+            },
+        },
+        MuiBottomNavigation: {
+            styleOverrides: {
+                root: {
+                    backgroundColor: "#ffffff",  // 배경색은 흰색
+                    '& .Mui-selected': {
+                        color: "linear-gradient(90deg, rgba(69, 244, 191, 1) 0%, rgba(229, 192, 123, 1) 50%, rgba(70, 234, 150, 0.8) 100%)",  // 하이라이트 아이콘 색상 변경
+                    },
                 },
             },
         },

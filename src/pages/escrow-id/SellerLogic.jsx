@@ -83,31 +83,7 @@ const SellerEscrowTradePage = () => {
     return (
         <Container maxWidth="sm" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', }}>
             <Card sx={{ width: '100%', padding: 2, display: 'flex', flexDirection: { xs: 'column', md: 'row' } }}>
-                <Box sx={{ flex: 1, padding: 2 }}>
-                    <Typography variant="h6" align="center">Seller - YOU</Typography>
-                    <Box
-                        sx={{
-                            border: '2px solid #ccc',
-                            borderRadius: '10px',
-                            height: '200px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            marginBottom: 2,
-                            width: '100%'
-                        }}
-                    >
-                        <Typography variant="body1">No Item</Typography>
-                    </Box>
-
-                    <Button variant="contained" color="warning" onClick={handleDepositNFT} sx={{ marginBottom: 1, width: '100%' }}>
-                        Deposit NFT
-                    </Button>
-                    <Button variant="contained" color="primary" onClick={handleConfirmBySeller} sx={{ width: '100%' }}>
-                        Confirm by Seller
-                    </Button>
-
-                </Box>
+               
                 <Box sx={{ flex: 1, padding: 2 }}>
                     <Typography variant="h6" align="center">Buyer</Typography>
                     <Box
@@ -128,7 +104,7 @@ const SellerEscrowTradePage = () => {
                             <Typography variant="body1">No Item</Typography>
                         )}
                     </Box>
-                    <Button variant="contained" color="primary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
+                    <Button variant="contained" color="secondary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
                         Get Trade Details
                     </Button>
                     {tradeDetails && (
@@ -138,6 +114,32 @@ const SellerEscrowTradePage = () => {
                             <Typography><strong>Buyer Confirmed:</strong> {tradeDetails.buyerConfirmed ? 'Yes' : 'No'}</Typography>
                         </div>
                     )}
+                </Box>
+
+                <Box sx={{ flex: 1, padding: 2 }}>
+                    <Typography variant="h6" align="center">Seller - YOU</Typography>
+                    <Box
+                        sx={{
+                            border: '2px solid #ccc',
+                            borderRadius: '10px',
+                            height: '200px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: 2,
+                            width: '100%'
+                        }}
+                    >
+                        <Typography variant="body1">No Item</Typography>
+                    </Box>
+
+                    <Button variant="contained" color="success" onClick={handleDepositNFT} sx={{ marginBottom: 1, width: '100%' }}>
+                        Deposit NFT
+                    </Button>
+                    <Button variant="contained" color="primary" onClick={handleConfirmBySeller} sx={{ width: '100%' }}>
+                        Confirm by Seller
+                    </Button>
+
                 </Box>
             </Card>
         </Container>

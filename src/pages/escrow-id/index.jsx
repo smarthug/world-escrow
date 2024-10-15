@@ -18,10 +18,10 @@ export default function EscrowById() {
     // amount
     // status
     const myaddress = "0xfa6Cc5134a2e81a2F19113992Ef61F9BE81cafdE"
-    // const isSeller = sellerAddress === myaddress
-    // const isBuyer = buyerAddress === myaddress
-    const isSeller = false
-    const isBuyer = true
+    const isSeller = sellerAddress === myaddress
+    const isBuyer = buyerAddress === myaddress
+    // const isSeller = false
+    // const isBuyer = true
     console.log("isSeller", isSeller)
     console.log("isBuyer", isBuyer)
 
