@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Card, CardContent, Typography, Container, Box, TextField } from '@mui/material';
+import { Button, Card, Typography, Container, Box } from '@mui/material';
 import { createPublicClient, createWalletClient, custom } from 'viem';
 import { mainnet } from 'viem/chains';
 
@@ -84,36 +84,65 @@ const BuyerEscrowTradePage = () => {
 
     return (
         <Container maxWidth="sm" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-            <Card sx={{ width: '100%', padding: 2 }}>
-                <CardContent>
-                    <Typography variant="h4" align="center" gutterBottom>Buyer Escrow Trade Page</Typography>
-                    <TextField
-                        fullWidth
-                        label="Trade ID"
-                        variant="outlined"
-                        value={tradeId}
-                        onChange={(e) => setTradeId(e.target.value)}
-                        margin="normal"
-                    />
+            <Card sx={{ width: '100%', padding: 2, display: 'flex', flexDirection: { xs: 'column', md: 'row' } }}>
+                <Box sx={{ flex: 1, padding: 2 }}>
+                    <Typography variant="h6" align="center">Buyer - YOU</Typography>
+                    <Box
+                        sx={{
+                            border: '2px solid #ccc',
+                            borderRadius: '10px',
+                            height: '200px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: 2,
+                            width: '100%'
+                        }}
+                    >
+                        {tradeDetails && tradeDetails.price ? (
+                            <Typography variant="body1">Price: {publicClient.utils.formatUnits(tradeDetails.price, 'ether')} ETH</Typography>
+                        ) : (
+                            <Typography variant="body1">No Payment Made</Typography>
+                        )}
+                    </Box>
+
+                    <Button variant="contained" color="secondary" onClick={handleDepositPayment} sx={{ marginBottom: 1, width: '100%' }}>
+                        Deposit Payment
+                    </Button>
+                    <Button variant="contained" color="primary" onClick={handleConfirmByBuyer} sx={{ width: '100%' }}>
+                        Confirm by Buyer
+                    </Button>
+                </Box>
+                <Box sx={{ flex: 1, padding: 2 }}>
+                    <Typography variant="h6" align="center">Seller</Typography>
+                    <Box
+                        sx={{
+                            border: '2px solid #ccc',
+                            borderRadius: '10px',
+                            height: '200px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: 2,
+                            width: '100%'
+                        }}
+                    >
+                        {tradeDetails && tradeDetails.nftTokenId ? (
+                            <Typography variant="body1">Item: {tradeDetails.nftTokenId}</Typography>
+                        ) : (
+                            <Typography variant="body1">No Item</Typography>
+                        )}
+                    </Box>
                     <Button variant="contained" color="primary" onClick={handleGetTradeDetails} sx={{ marginBottom: 2, width: '100%' }}>
                         Get Trade Details
                     </Button>
                     {tradeDetails && (
-                        <Box sx={{ marginBottom: 2 }}>
-                            <Typography><strong>Seller:</strong> {tradeDetails.seller}</Typography>
-                            <Typography><strong>Price:</strong> {publicClient.utils.formatUnits(tradeDetails.price, 'ether')} ETH</Typography>
-                            <Typography><strong>Token ID:</strong> {tradeDetails.nftTokenId}</Typography>
-                            <Typography><strong>Token Amount:</strong> {tradeDetails.nftAmount}</Typography>
-                            <Typography><strong>Current State:</strong> {tradeDetails.currentState}</Typography>
-                        </Box>
+                        <div>
+                            <Typography><strong>Seller Deposited NFT:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
+                            <Typography><strong>Seller Confirmed:</strong> {tradeDetails.sellerConfirmed ? 'Yes' : 'No'}</Typography>
+                        </div>
                     )}
-                    <Button variant="contained" color="success" onClick={handleDepositPayment} sx={{ marginBottom: 2, width: '100%' }}>
-                        Deposit Payment
-                    </Button>
-                    <Button variant="contained" color="secondary" onClick={handleConfirmByBuyer} sx={{ width: '100%' }}>
-                        Confirm by Buyer
-                    </Button>
-                </CardContent>
+                </Box>
             </Card>
         </Container>
     );

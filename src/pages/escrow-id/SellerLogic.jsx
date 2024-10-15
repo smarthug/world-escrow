@@ -103,7 +103,7 @@ const SellerEscrowTradePage = () => {
                     <Button variant="contained" color="warning" onClick={handleDepositNFT} sx={{ marginBottom: 1, width: '100%' }}>
                         Deposit NFT
                     </Button>
-                    <Button variant="contained" color="secondary" onClick={handleConfirmBySeller} sx={{ width: '100%' }}>
+                    <Button variant="contained" color="primary" onClick={handleConfirmBySeller} sx={{ width: '100%' }}>
                         Confirm by Seller
                     </Button>
 
