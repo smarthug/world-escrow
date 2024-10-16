@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@dynamic-labs/ethereum": "^3.3.0",
+    "@dynamic-labs/sdk-react-core": "^3.3.0",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
     "@mui/icons-material": "^6.1.1",
@@ -17,7 +19,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2",
-    "viem": "^2.21.25",
+    "viem": "^2.21.27",
     "zustand": "^5.0.0-rc.2"
   },
   "devDependencies": {
