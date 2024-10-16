@@ -20,6 +20,8 @@ import { AccountCircle } from "@mui/icons-material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useMegicStore } from "../../utils/useMegicStore";
 
+import { DynamicWidget } from '@dynamic-labs/sdk-react-core';
+
 const games = [
   { id: 1, name: 'Game 1', contractAddress: '0x1234567890abcdef1234567890abcdef12345678' },
   { id: 2, name: 'Game 2', contractAddress: '0xabcd1234567890abcdef1234567890abcdef1234' },
@@ -175,8 +177,8 @@ export default function DrawerAppBar(props) {
     // 추가적인 로직: 예를 들어, 인벤토리 데이터를 게임에 맞게 업데이트하는 함수 호출
   };
 
-   // 현재 선택된 게임의 컨트랙트 주소
-   const currentGame = games.find(game => game.id === selectedGame);
+  // 현재 선택된 게임의 컨트랙트 주소
+  const currentGame = games.find(game => game.id === selectedGame);
 
   return (
     <>
@@ -222,17 +224,7 @@ export default function DrawerAppBar(props) {
           </Box>
 
           <Box sx={{ display: { xs: "flex", md: "flex" } }}>
-            <IconButton
-              size="large"
-              edge="end"
-              aria-label="account of current user"
-              aria-controls={menuId}
-              aria-haspopup="true"
-              onClick={handleProfileMenuOpen}
-              color="inherit"
-            >
-              <AccountCircle />
-            </IconButton>
+            <DynamicWidget />
           </Box>
         </Toolbar>
       </AppBar>

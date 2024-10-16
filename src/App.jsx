@@ -9,6 +9,8 @@ import { Outlet } from "react-router-dom";
 
 import DrawerAppBar from "./components/mui/DrawerAppBar";
 import BottomNav from "./components/mui/BottomNav";
+import { DynamicContextProvider, DynamicWidget } from '@dynamic-labs/sdk-react-core';
+import { EthereumWalletConnectors } from "@dynamic-labs/ethereum";
 
 
 const RootContainer = styled(Box)({
@@ -39,24 +41,27 @@ const ContentBox = styled(Box)({
 function App() {
   useEffect(() => { }, []);
   return (
-    <div>
+    <DynamicContextProvider
+      settings={{
+        environmentId: '9ebc2da2-5d7d-4c1e-85f8-6442ff43725c',
+        walletConnectors: [EthereumWalletConnectors],
+      }}>
 
       {/* <Suspense fallback={<div>Loading...</div>}> */}
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
-          <RootContainer>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <RootContainer>
           <DrawerAppBar />
-            <ContentBox>
-              {/* 여기에 콘텐츠를 추가하세요 */}
-              <Outlet />
-            </ContentBox>
-            <BottomNav />
+          <ContentBox>
+            {/* 여기에 콘텐츠를 추가하세요 */}
+            <Outlet />
+          </ContentBox>
+          <BottomNav />
 
-          </RootContainer>
-        </ThemeProvider>
+        </RootContainer>
+      </ThemeProvider>
       {/* </Suspense> */}
-    </div>
-
+    </DynamicContextProvider>
   );
 }
 
