@@ -1,1 +1,8 @@
 .env
+.env.local
+node_modules/
+artifacts/
+cache/
+coverage/
+typechain/
+.DS_Store
